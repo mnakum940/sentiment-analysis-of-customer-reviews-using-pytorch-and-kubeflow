@@ -1,0 +1,83 @@
+"""
+Kubeflow configuration file.
+
+This file defines a Kubeflow configuration for training and serving a sentiment analysis model using PyTorch.
+"""
+
+import os
+from kubeflow import KfConfig
+from pytorch_sentiment_analysis import SentimentAnalysisModel
+
+class KubeflowConfig(KfConfig):
+    """
+    Kubeflow configuration class.
+
+    This class defines the configuration for Kubeflow, including model artifacts and training parameters.
+    """
+
+    def __init__(self):
+        super().__init__()
+        
+        # Define the project name
+        self.project_name = "sentiment-analysis"
+
+        # Set the project description
+        self.project_description = "A simple deep learning model that analyzes customer reviews on sentiment using PyTorch."
+
+        # Define the model artifact
+        self.model_artifact = {
+            "type": "pytorch_model",
+            "path": "model/artifacts/model.pth"
+        }
+
+        # Set the training parameters
+        self.training_parameters = {
+            "max_epochs": 10,
+            "batch_size": 32,
+            "learning_rate": 0.001
+        }
+
+        # Define the serving configuration
+        self.serving_config = {
+            "model_name": "sentiment-analysis-model",
+            "endpoint": "/predict"
+        }
+
+    def get_kf_config(self):
+        """
+        Get the Kubeflow configuration.
+
+        Returns:
+            dict: The Kubeflow configuration.
+        """
+
+        # Create a new Kubeflow configuration
+        kf_config = {}
+
+        # Set the project name and description
+        kf_config["projectName"] = self.project_name
+        kf_config["description"] = self.project_description
+
+        # Add the model artifact
+        kf_config["modelArtifacts"] = [self.model_artifact]
+
+        # Add the training parameters
+        kf_config["trainingParameters"] = self.training_parameters
+
+        # Add the serving configuration
+        kf_config["servingConfig"] = self.serving_config
+
+        return kf_config
+
+
+# TODO: Expand to use different machine learning frameworks (e.g. TensorFlow, Scikit-learn)
+
+if __name__ == "__main__":
+    # Create a new Kubeflow configuration
+    config = KubeflowConfig()
+
+    # Get the Kubeflow configuration
+    kf_config = config.get_kf_config()
+
+    # Print the Kubeflow configuration
+    print(kf_config)

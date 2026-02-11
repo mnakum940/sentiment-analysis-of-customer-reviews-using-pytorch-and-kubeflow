@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  sentiment-analysis-of-customer-reviews-using-pytorch-and-kubeflow:
+    build: .
+    container_name: sentiment-analysis-of-customer-reviews-using-pytorch-and-kubeflow
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - APP_ENV=development
+    restart: unless-stopped

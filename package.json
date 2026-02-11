@@ -1,0 +1,22 @@
+{
+  "name": "sentiment-analysis-of-customer-reviews-using-pytorch-and-kubeflow",
+  "version": "1.0.0",
+  "description": "A simple deep learning model that analyzes customer reviews on sentiment using PyTorch and Kubeflow for MLOps.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "kubeflow",
+    "pytorch",
+    "scikit-learn",
+    "mlflow"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
